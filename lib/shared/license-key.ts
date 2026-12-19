@@ -8,14 +8,16 @@ const LOOK_ALIKES: Readonly<Record<string, string>> = {
 
 /**
  * A license key as typed or pasted, reduced to its 20 symbols; handijit-api applies the same
- * rule. Upper case; spaces (any white space), dashes and one leading `HD` dropped; `O` read as
+ * rule. Upper case; spaces (any white space) and dashes dropped, then a leading `HD` when 22
+ * symbols remain (a key's own symbols may start with `HD`); `O` read as
  * `0`, `I` and `L` as `1`. Anything that is not then exactly 20 Crockford symbols is malformed:
  * `null`.
  */
 const normalizeLicenseKey = (input: string): string | null => {
   if (typeof input !== "string") return null;
   let symbols = input.toUpperCase().replace(/[\s-]/g, "");
-  if (symbols.startsWith("HD")) symbols = symbols.slice(2);
+  // The key itself may start with "HD": the prefix is dropped only when it is one.
+  if (symbols.length === 22 && symbols.startsWith("HD")) symbols = symbols.slice(2);
   symbols = symbols.replace(
     /[OIL]/g,
     (letter) => LOOK_ALIKES[letter] as string

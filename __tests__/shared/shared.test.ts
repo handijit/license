@@ -42,7 +42,13 @@ describe("normalizeLicenseKey", () => {
     expect(normalizeLicenseKey(`HDHD${SYMBOLS.slice(2)}`)).toBe(
       `HD${SYMBOLS.slice(2)}`
     );
-    expect(normalizeLicenseKey(`HD${SYMBOLS.slice(0, 18)}`)).toBeNull();
+  });
+
+  it("keeps a key whose own symbols start with HD", () => {
+    const key = `HD${SYMBOLS.slice(2)}`;
+    expect(normalizeLicenseKey(key)).toBe(key);
+    expect(normalizeLicenseKey(formatLicenseKey(key))).toBe(key);
+    expect(normalizeLicenseKey(`HD-HD${SYMBOLS.slice(2)}`)).toBe(key);
   });
 
   it.each([
