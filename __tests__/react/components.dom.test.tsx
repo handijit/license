@@ -77,6 +77,17 @@ const scan = async (container: HTMLElement) => {
 
 const settle = () => act(async () => undefined);
 
+/** An instant given as Europe/Istanbul wall time (UTC+3, no DST): `ui` formats in that zone, so the
+ * assertions must not depend on the machine's zone. */
+const istanbul = (
+  year: number,
+  month: number,
+  day: number,
+  hour = 0,
+  minute = 0,
+  second = 0
+) => Date.UTC(year, month, day, hour - 3, minute, second);
+
 const keyField = (): HTMLInputElement =>
   screen.getByLabelText(DEFAULT_LABELS.keyLabel);
 
@@ -301,7 +312,7 @@ describe("LicenseBanner", () => {
   });
 
   it("warns in the last 14 days", async () => {
-    const expiresAt = new Date(2026, 11, 31, 23, 59, 59).getTime();
+    const expiresAt = istanbul(2026, 11, 31, 23, 59, 59);
     installBridge(stateOf({ status: "expiring", expiresAt, daysLeft: 3 }));
     const { container } = render(
       <LicenseBanner client={createLicenseClient()} />
@@ -330,8 +341,8 @@ describe("LicenseBanner", () => {
 
 describe("LicenseSettings", () => {
   it("shows the license on its card", async () => {
-    const expiresAt = new Date(2027, 0, 31, 23, 59, 59).getTime();
-    const lastCheckedAt = new Date(2026, 11, 13, 9, 30).getTime();
+    const expiresAt = istanbul(2027, 0, 31, 23, 59, 59);
+    const lastCheckedAt = istanbul(2026, 11, 13, 9, 30);
     installBridge(stateOf({ expiresAt, daysLeft: 49, lastCheckedAt }));
     const { container } = render(
       <LicenseSettings client={createLicenseClient()} />
