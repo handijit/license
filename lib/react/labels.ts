@@ -74,7 +74,7 @@ const DEFAULT_LABELS: LicenseLabels = {
   newKeyNote: "Han Dijit size yeni bir anahtar verdiyse buraya girin.",
   localBadge: "Yerel kopya",
   localNote:
-    "Bu, deneme için derlenmiş yerel bir kopyadır: lisans bu bilgisayarda üretildi ve Han Dijit ile denetlenmez.",
+    "Bu, yerelde derlenmiş bir kopyadır: lisans bu bilgisayarda üretildi ve Han Dijit ile denetlenmez.",
 };
 
 /** The defaults with a component's replacements. */

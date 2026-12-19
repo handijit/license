@@ -172,7 +172,7 @@ describe("isLicenseState", () => {
   it.each([
     ["null", null],
     ["a list", []],
-    ["an unknown status", { ...stateOf(), status: "trial" }],
+    ["an unknown status", { ...stateOf(), status: "pending" }],
     ["a holder of the wrong type", { ...stateOf(), holder: 1 }],
     ["a key of the wrong type", { ...stateOf(), keyLast4: 1 }],
     ["a negative moment", { ...stateOf(), expiresAt: -1 }],

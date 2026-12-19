@@ -147,7 +147,7 @@ describe("verifyLicense", () => {
     ["a device that is no hash", { device: DEVICE_ID }],
     ["a device that is no text", { device: 1 }],
     ["no holder", { holder: undefined }],
-    ["an unknown status", { status: "trial" }],
+    ["an unknown status", { status: "pending" }],
     ["an end as text", { expiresAt: "2026-12-31" }],
     ["a negative end", { expiresAt: -1 }],
     ["no end at all", { expiresAt: undefined }],

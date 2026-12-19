@@ -23,7 +23,7 @@ type LocalLicenseOptions = {
    * `false` starts at the activation screen, where any well-formed key activates. Default true.
    */
   readonly isActivated?: boolean;
-  /** The license's holder. Default "Yerel deneme". */
+  /** The license's holder. Default "Yerel derleme". */
   readonly holder?: string;
   /** What the tokens say of the license, to see each strip. Default `active`. */
   readonly status?: "active" | "revoked" | "released";
@@ -52,7 +52,7 @@ const createLocalLicense = ({
   product,
   appVersion,
   isActivated = true,
-  holder = "Yerel deneme",
+  holder = "Yerel derleme",
   status = "active",
   expiresAt = null,
   logger,

@@ -17,7 +17,8 @@ const normalizeLicenseKey = (input: string): string | null => {
   if (typeof input !== "string") return null;
   let symbols = input.toUpperCase().replace(/[\s-]/g, "");
   // The key itself may start with "HD": the prefix is dropped only when it is one.
-  if (symbols.length === 22 && symbols.startsWith("HD")) symbols = symbols.slice(2);
+  if (symbols.length === 22 && symbols.startsWith("HD"))
+    symbols = symbols.slice(2);
   symbols = symbols.replace(
     /[OIL]/g,
     (letter) => LOOK_ALIKES[letter] as string

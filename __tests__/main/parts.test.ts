@@ -134,7 +134,7 @@ describe("createLocalLicense", () => {
     const state = await license.start();
     expect(state).toMatchObject({
       status: "active",
-      holder: "Yerel deneme",
+      holder: "Yerel derleme",
       expiresAt: null,
       isLocal: true,
     });
@@ -166,7 +166,7 @@ describe("createLocalLicense", () => {
     const expiring = createLocalLicense({
       product: "oto-servis",
       appVersion: "1.0.0",
-      holder: "Deneme Oto",
+      holder: "Usta Oto",
       expiresAt: NOW + 3 * DAY,
       now: () => NOW,
       logger,
@@ -174,7 +174,7 @@ describe("createLocalLicense", () => {
     expect(await expiring.start()).toMatchObject({
       status: "expiring",
       daysLeft: 3,
-      holder: "Deneme Oto",
+      holder: "Usta Oto",
     });
     expiring.dispose();
     const released = createLocalLicense({
