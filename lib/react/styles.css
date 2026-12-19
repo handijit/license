@@ -1,0 +1,60 @@
+/* @handijitcom/license: import after @handijitcom/ui/styles.css. Every value is a token of
+   @handijitcom/ui/design. */
+
+/* The activation screen fills the window: one card in the middle of the page ground. */
+.hd-license-gate {
+  display: flex;
+  min-height: 100vh;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hd-space-6);
+  background: var(--hd-bg-page);
+}
+
+.hd-license-gate__card {
+  display: flex;
+  width: 100%;
+  max-width: 30rem;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--app-rhythm, var(--hd-space-4));
+  padding: var(--app-card-padding, var(--hd-space-6));
+}
+
+.hd-license-gate__logo {
+  display: flex;
+}
+
+.hd-license-note {
+  margin: 0;
+  color: var(--hd-text-2);
+  font-size: var(--hd-type-small-size);
+}
+
+/* The field, a note and the button one rhythm apart (TASARIM: alan arası 16). */
+.hd-license-key-form,
+.hd-license-settings,
+.hd-license-settings__key {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-rhythm, var(--hd-space-4));
+}
+
+/* The button keeps its own width, at the right (TASARIM §8: the primary on the right). */
+.hd-license-key-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hd-license-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hd-space-3);
+}
+
+/* One card padding (TASARIM R2): app-kit's token, else the ui one. */
+.hd-license-settings--card {
+  padding: var(--app-card-padding, var(--hd-space-5) var(--hd-space-6));
+}

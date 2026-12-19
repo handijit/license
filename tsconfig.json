@@ -1,0 +1,17 @@
+{
+  "extends": "@handijitcom/config/tsconfig/library.json",
+  "compilerOptions": {
+    // Node 24 (the engines floor) and Electron run ES2023 natively; nothing to downlevel.
+    "target": "ES2023",
+    // The react entry draws into a page; the main entry runs on Electron's Node. The ESLint
+    // layers keep each entry off the other's globals.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    // One entry reaches another by its published name (section 21); in the source tree that
+    // name points at the entry's barrel. The build keeps it external.
+    "paths": {
+      "@handijitcom/license": ["./lib/index.ts"],
+      "@handijitcom/license/*": ["./lib/*.ts"]
+    }
+  }
+}
