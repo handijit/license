@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@handijitcom/license.svg)](https://www.npmjs.com/package/@handijitcom/license)
 [![license](https://img.shields.io/npm/l/@handijitcom/license.svg)](./LICENSE)
 
-The license key of Han Dijit desktop programs on Electron (decision D43). Han Dijit generates a
+The license key of Han Dijit desktop programs on Electron (ORTAK §11). Han Dijit generates a
 key for one account and one program; the key is entered once on the computer it binds to, and the
 program works offline from then on. Main decides what the program may do from a token handijit-api
 signs; the page shows it.

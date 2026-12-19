@@ -54,7 +54,7 @@
   gap: var(--hd-space-3);
 }
 
-/* One card padding (TASARIM R2): app-kit's token, else the ui one. */
+/* One card padding (TASARIM §6 "Her şey kartta"): app-kit's token, else the ui one. */
 .hd-license-settings--card {
   padding: var(--app-card-padding, var(--hd-space-5) var(--hd-space-6));
 }
