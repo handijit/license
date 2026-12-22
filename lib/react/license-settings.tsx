@@ -147,6 +147,7 @@ const LicenseSettings = ({
       {hasLicense && (
         <div className="hd-license-settings__actions">
           <Button
+            type="button"
             variant={UIVariant.SECONDARY}
             size={UISize.SMALL}
             isLoading={isChecking}
